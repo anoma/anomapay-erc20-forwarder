@@ -18,7 +18,6 @@ contract ERC20ForwarderUpgradeTest is Test {
     bytes32 internal constant _INITIAL_LOGIC_REF = bytes32(type(uint256).max / 2);
     bytes32 internal constant _UPGRADED_LOGIC_REF = bytes32(type(uint256).max);
 
-    address internal immutable _PA_OWNER = makeAddr("pa owner");
     address internal immutable _FORWARDER_OWNER = makeAddr("forwarder owner");
 
     address internal _pa;
@@ -28,7 +27,7 @@ contract ERC20ForwarderUpgradeTest is Test {
     bytes internal _reinitializeCalldata;
 
     function setUp() public {
-        _pa = address(new ProtocolAdapterMock(_PA_OWNER));
+        _pa = address(new ProtocolAdapterMock());
 
         _fwdProxy = UUPSUpgradeable(
             Upgrades.deployUUPSProxy(
