@@ -2,19 +2,19 @@
 pragma solidity ^0.8.30;
 
 import {ERC1967Proxy} from "@openzeppelin-contracts-5.7.0/proxy/ERC1967/ERC1967Proxy.sol";
+import {Test} from "forge-std-1.17.0/src/Test.sol";
 
 import {DeployERC20ForwarderProxy} from "../../script/DeployERC20ForwarderProxy.s.sol";
 import {DeploymentsJson} from "../../script/libs/DeploymentsJson.sol";
 import {Parameters} from "../../script/libs/Parameters.sol";
 import {RecordedDeployments} from "../../script/libs/RecordedDeployments.sol";
 import {ERC20Forwarder} from "../../src/ERC20Forwarder.sol";
-import {DeploymentsFixture} from "../fixtures/DeploymentsFixture.sol";
 import {DeployERC20ForwarderProxyMock} from "../mocks/DeployERC20ForwarderProxy.m.sol";
 
 /// @notice Checks the proxy deploy script against a fresh chain, forwarding for a given protocol adapter because the
 /// records hold no test deployment. The deployments it records are checked in `Deployments.t.sol` and its promotion
 /// gates instead.
-contract DeployERC20ForwarderProxyTest is DeploymentsFixture {
+contract DeployERC20ForwarderProxyTest is Test {
     address internal immutable _PROTOCOL_ADAPTER = makeAddr("protocol adapter");
 
     function test_run_succeeds_for_a_staging_deployment() public {
