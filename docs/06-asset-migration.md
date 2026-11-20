@@ -28,18 +28,11 @@ Both functions work only while the legacy protocol adapter is stopped (`isEmerge
 
 So the FWD Safe sets a contract that can send the tokens to one address only, not an account with a private key.
 
-## 4. `LegacyERC20ForwarderMigration`
+## 4. The migration contract
 
-The constructor stores the legacy ERC20 forwarder (`LEGACY_FORWARDER`), the ERC20 forwarder of one environment (`FORWARDER`) and the owner. It reverts with `InvalidForwarders` if an address is zero or has no code, or if both addresses are the same.
+The emergency caller of each legacy ERC20 forwarder is a `LegacyERC20ForwarderMigration` contract. It stores the legacy ERC20 forwarder (`LEGACY_FORWARDER`), the ERC20 forwarder of one environment (`FORWARDER`) and its owner. Its source is in [the commit that deployed it](https://github.com/anoma/anomapay-erc20-forwarder/blob/63bc50ec2c90f1128edabc9fdf6953aa5d70e868/contracts/src/migration/LegacyERC20ForwarderMigration.sol).
 
-Only the owner can call `migrate(tokens)`, and a reentrancy guard rejects a second call while a call runs. For each token in the list, the function:
-
-1. reads the full balance of the legacy ERC20 forwarder,
-2. calls `forwardEmergencyCall` with an unwrap of that balance to `FORWARDER`, in parts of at most `type(uint128).max`, the limit of one unwrap. A zero balance gives one unwrap of zero,
-3. reverts with `UnexpectedEmergencyCallOutput` if a call returns data,
-4. reverts with `SourceBalanceRemaining` if the legacy ERC20 forwarder still holds some of the token,
-5. reverts with `DestinationBalanceMismatch` if `FORWARDER` did not receive exactly that amount,
-6. emits `ERC20TokenMigrated(legacyForwarder, forwarder, token, amount)`, also for a zero amount.
+Only the owner can call `migrate(tokens)`. For each token in the list, the function moves the full balance of the legacy ERC20 forwarder to `FORWARDER`. It reverts if the legacy ERC20 forwarder still holds some of the token, or if `FORWARDER` did not receive exactly that amount. It emits `ERC20TokenMigrated(legacyForwarder, forwarder, token, amount)` for each token, also for a zero amount.
 
 A revert for one token moves no token of the call. The owner can call `migrate` again for a token that a call did not include. The token can still go only to `FORWARDER`. The ERC20 forwarder emits no event when it receives the tokens. An indexer that adds up its `Wrapped` and `Unwrapped` amounts must also add the `ERC20TokenMigrated` amounts.
 
@@ -51,7 +44,7 @@ The kind tree of the chain must have legacy-forwarder entries for each token in 
 
 ## 6. Staging and production
 
-In both environments, the FWD Safe sets the emergency caller and the deployment wallet owns the migration contract. `IS_PRODUCTION` selects the receiving ERC20 forwarder. The emergency caller cannot change, so the tokens can move to only one environment.
+In both environments, the FWD Safe sets the emergency caller and the deployment wallet owns the migration contract. The emergency caller cannot change, so the tokens can move to only one environment.
 
 ## 7. Trust assumptions
 
@@ -68,7 +61,6 @@ In both environments, the FWD Safe sets the emergency caller and the deployment 
 | Name                                 | Value                                                                             | Use                                                                                       |
 | ------------------------------------ | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | `Parameters.MIGRATION_SALT`          | `"ERC20ForwarderMigration"`                                                       | CREATE2 salt of the migration contracts                                                   |
-| `IS_PRODUCTION`                      | `true` or `false`                                                                 | Environment variable that selects the ERC20 forwarder that receives the tokens            |
 | Legacy ERC20 forwarders              | The `legacy` entries of [`deployments.json`](../crates/bindings/deployments.json) | The forwarder of each chain whose tokens move, with its logic ref                         |
 | Legacy logic ref                     | `bc12323668c37c3d381ca798f11116f35fb1639d12239b29da7810df3985e7ad`                | The logic ref that the legacy ERC20 forwarders accept. Each migrated chain deprecates it. |
 | `soft_migrate_from_legacy_forwarder` | `true` or `false` for each token in `tokens.json` of the kind trees repository    | Selects the tokens that get legacy-forwarder entries                                      |
