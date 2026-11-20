@@ -43,15 +43,15 @@ contracts-lint:
     cd contracts && bunx --bun solhint --config .solhint.other.json 'script/**/*.sol'
 
 # Checks that the storage layout of contracts in `src` is empty.
-# `skip` is a space-separated list of contract names to ignore (non-upgradeable bases).
-contracts-storage-check *skip:
+# `skip` is a space-separated list of contract names to ignore (contract-free files).
+contracts-storage-check *skip='':
     #!/usr/bin/env bash
     set -euo pipefail
     cd contracts
-    for sol in src/*.sol; do
+    for sol in $(find src -name '*.sol' | sort); do
         name="$(basename "$sol" .sol)"
         case " {{ skip }} " in *" $name "*) continue ;; esac
-        if [ "$(forge inspect "$name" storageLayout --json | jq '[.storage[] | select(.type | startswith("erc7201(") | not)] == []')" != true ]; then
+        if [ "$(forge inspect "$sol:$name" storageLayout --json | jq '[.storage[] | select(.type | startswith("erc7201(") | not)] == []')" != true ]; then
             printf '{{RED}}%s has storage outside ERC-7201 namespaces; upgrade-safe contracts must use ERC-7201 namespaced storage.{{NORMAL}}\n' "$sol"
             exit 1
         fi
