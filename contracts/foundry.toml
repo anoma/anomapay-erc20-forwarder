@@ -71,7 +71,7 @@ severity = ["high", "medium", "low", "info", "gas", "code-size"] # The default l
 exclude_lints = [
     "internal-function-used-once", # Counts the call sites of `src` alone, because `ignore` hides those of the tests.
     "reentrancy-events",           # Reports events that no external call precedes; Slither checks this instead.
-    "require-revert-in-loop",      # The loops revert on purpose: one invalid token aborts the whole batch.
+    "require-revert-in-loop",      # The loops revert on purpose: one invalid item must abort the whole transaction.
 ]
 ignore = ["test/**/*.sol"] # Relaxed the way `.solhint.other.json` relaxes them.
 
