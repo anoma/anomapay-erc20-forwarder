@@ -1,4 +1,4 @@
-# Show commands before running (helps debug failures)
+# Stop a recipe on a failed command, an unset variable or a failed pipe
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
 # Recipes read `ALCHEMY_API_KEY` (fork tests, deploys) from the environment;
@@ -106,7 +106,7 @@ contracts-simulate-impl chain *args:
         --sig "run()" \
         --rpc-url {{chain}} {{ args }}
 
-# Deploy the implementation shared by the staging and production environments (idempotent)
+# Deploy the implementation shared by the staging and production environments
 contracts-deploy-impl deployer chain *args:
     @echo "Cleaning contracts to ensure reproducible build..."
     @just contracts-clean
