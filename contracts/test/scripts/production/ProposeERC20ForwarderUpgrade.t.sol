@@ -20,7 +20,6 @@ contract ProposeERC20ForwarderUpgradeTest is SafeFixture {
     address internal immutable _PROTOCOL_ADAPTER = makeAddr("protocol adapter");
 
     address internal _owner;
-    address internal _safe;
     address internal _productionProxy;
     address internal _stagingProxy;
     address internal _implementation;
@@ -32,7 +31,7 @@ contract ProposeERC20ForwarderUpgradeTest is SafeFixture {
         DeployERC20ForwarderProxyMock deployScript = new DeployERC20ForwarderProxyMock(_PROTOCOL_ADAPTER);
 
         _owner = makeAddr("safe owner");
-        _safe = _deploySafeAt(_owner, Parameters.FWD_MULTISIG);
+        _deploySafeAt(_owner, Parameters.FWD_MULTISIG);
 
         (_productionProxy, _implementation,,) = deployScript.run({isProduction: true});
         (_stagingProxy,,,) = deployScript.run({isProduction: false});
