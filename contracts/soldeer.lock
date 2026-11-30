@@ -42,13 +42,6 @@ checksum = "c9c4883509a6e85ab69411aeca0245473a056bace995da66318fdfad1688fddc"
 integrity = "dfc120e9e300020f26961aa203aaf2d4cd3fd95fa0f48c768ca8c01b4989f8fc"
 
 [[dependencies]]
-name = "anomapay-erc20-forwarder"
-version = "1.0.1"
-url = "https://soldeer-revisions.s3.amazonaws.com/anomapay-erc20-forwarder/1_0_1_27-01-2026_17:35:31_contracts.zip"
-checksum = "da1e801473e0763efbcb3c60fde429445f830cacdf67c8e3488f5988317d519c"
-integrity = "e48d00824ef3d46e9724ecef7d5ea47afa95c8b609d7ded28865dd0b9dc7a4f7"
-
-[[dependencies]]
 name = "forge-std"
 version = "1.17.0"
 url = "https://soldeer-revisions.s3.amazonaws.com/forge-std/1_17_0_01-10-2026_10:59:49_forge-std-1.17.zip"

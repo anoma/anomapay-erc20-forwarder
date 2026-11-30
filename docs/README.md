@@ -19,4 +19,4 @@ A release of a new version of the ERC20 resource logic changes the accepted logi
 | [`05-legacy-erc20-forwarder.md`](./05-legacy-erc20-forwarder.md)             | How the ERC20 forwarder differs from the legacy ERC20 forwarder                                                |
 | [`06-asset-migration.md`](./06-asset-migration.md)                           | The move of the tokens of the legacy ERC20 forwarder, and the soft migration of the legacy-forwarder resources |
 
-The commands are in [`RELEASE_CHECKLIST.md`](../RELEASE_CHECKLIST.md) and [`MIGRATION_CHECKLIST.md`](../MIGRATION_CHECKLIST.md).
+The commands are in [`RELEASE_CHECKLIST.md`](../RELEASE_CHECKLIST.md).

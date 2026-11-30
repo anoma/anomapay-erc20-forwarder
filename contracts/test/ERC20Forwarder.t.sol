@@ -28,7 +28,6 @@ contract ERC20ForwarderTest is Test {
     bytes internal constant _EXPECTED_OUTPUT = "";
     bytes32 internal constant _ACTION_TREE_ROOT = bytes32(uint256(0));
 
-    address internal immutable _PA_OWNER = makeAddr("pa owner");
     address internal immutable _FORWARDER_OWNER = makeAddr("forwarder owner");
 
     bytes32 internal _logicRef;
@@ -421,7 +420,7 @@ contract ERC20ForwarderTest is Test {
         _logicRef = bytes32(uint256(1));
 
         // Deploy the protocol adapter
-        _pa = new ProtocolAdapterMock(_PA_OWNER);
+        _pa = new ProtocolAdapterMock();
 
         // Deploy the ERC20 forwarder
         _fwd = ERC20Forwarder(

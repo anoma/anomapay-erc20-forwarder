@@ -42,7 +42,6 @@ remappings = [
     "anoma-pa-evm-2.0.0/=dependencies/anoma-pa-evm-2.0.0/",
     "anoma-pa-evm-bindings-3.0.0/=dependencies/anoma-pa-evm-bindings-3.0.0/",
     "anoma-risc0-deployments-2.0.1/=dependencies/anoma-risc0-deployments-2.0.1/",
-    "anomapay-erc20-forwarder-1.0.1/=dependencies/anomapay-erc20-forwarder-1.0.1/",
     "elliptic-curve-solidity-0.2.5/=dependencies/anoma-pa-evm-2.0.0/dependencies/elliptic-curve-solidity-0.2.5/",
     "forge-std-1.17.0/=dependencies/forge-std-1.17.0/",
     "forge-std/=dependencies/forge-std-1.17.0/src/",
@@ -72,7 +71,7 @@ severity = ["high", "medium", "low", "info", "gas", "code-size"] # The default l
 exclude_lints = [
     "internal-function-used-once", # Counts the call sites of `src` alone, because `ignore` hides those of the tests.
     "reentrancy-events",           # Reports events that no external call precedes; Slither checks this instead.
-    "require-revert-in-loop",      # The loops revert on purpose: one invalid token aborts the whole batch.
+    "require-revert-in-loop",      # The loops revert on purpose: one invalid item must abort the whole transaction.
 ]
 ignore = ["test/**/*.sol"] # Relaxed the way `.solhint.other.json` relaxes them.
 
@@ -83,7 +82,6 @@ ignore = ["test/**/*.sol"] # Relaxed the way `.solhint.other.json` relaxes them.
 "anoma-pa-evm" = "2.0.0"
 "anoma-pa-evm-bindings" = { version = "3.0.0", git = "https://github.com/anoma/pa-evm.git", tag = "bindings/v3.0.0" }
 "anoma-risc0-deployments" = "2.0.1"
-"anomapay-erc20-forwarder" = "1.0.1"
 "forge-std" = "1.17.0"
 "openzeppelin-foundry-upgrades" = "0.4.4"
 "safe-smart-account" = { version = "1.5.0", git = "https://github.com/safe-global/safe-smart-account.git", tag = "v1.5.0" }

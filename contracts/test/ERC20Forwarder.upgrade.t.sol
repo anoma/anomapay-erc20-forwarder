@@ -7,7 +7,6 @@ import {UUPSUpgradeable} from "@openzeppelin-contracts-5.7.0/proxy/utils/UUPSUpg
 import {OwnableUpgradeable} from "@openzeppelin-contracts-upgradeable-5.7.0/access/OwnableUpgradeable.sol";
 import {ILogicRefSpecific} from "anoma-forwarder-bases-3.1.1/src/interfaces/ILogicRefSpecific.sol";
 import {Test} from "forge-std-1.17.0/src/Test.sol";
-import {Options} from "openzeppelin-foundry-upgrades-0.4.4/src/Options.sol";
 import {Upgrades} from "openzeppelin-foundry-upgrades-0.4.4/src/Upgrades.sol";
 
 import {ERC20Forwarder} from "../src/ERC20Forwarder.sol";
@@ -18,7 +17,6 @@ contract ERC20ForwarderUpgradeTest is Test {
     bytes32 internal constant _INITIAL_LOGIC_REF = bytes32(type(uint256).max / 2);
     bytes32 internal constant _UPGRADED_LOGIC_REF = bytes32(type(uint256).max);
 
-    address internal immutable _PA_OWNER = makeAddr("pa owner");
     address internal immutable _FORWARDER_OWNER = makeAddr("forwarder owner");
 
     address internal _pa;
@@ -28,7 +26,7 @@ contract ERC20ForwarderUpgradeTest is Test {
     bytes internal _reinitializeCalldata;
 
     function setUp() public {
-        _pa = address(new ProtocolAdapterMock(_PA_OWNER));
+        _pa = address(new ProtocolAdapterMock());
 
         _fwdProxy = UUPSUpgradeable(
             Upgrades.deployUUPSProxy(
@@ -39,9 +37,7 @@ contract ERC20ForwarderUpgradeTest is Test {
 
         _reinitializeCalldata = abi.encodeCall(ERC20ForwarderUpgradeExample.reinitialize, (_UPGRADED_LOGIC_REF));
 
-        Options memory opts;
-        _upgradedImplementation =
-            Upgrades.prepareUpgrade("ERC20ForwarderUpgradeExample.sol:ERC20ForwarderUpgradeExample", opts);
+        _upgradedImplementation = address(new ERC20ForwarderUpgradeExample());
     }
 
     // This test runs the openzeppelin-foundry-upgrades checks.

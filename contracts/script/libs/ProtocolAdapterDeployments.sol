@@ -5,8 +5,8 @@ import {DeploymentsJson} from "./DeploymentsJson.sol";
 
 /// @title ProtocolAdapterDeployments
 /// @author Anoma Foundation, 2026
-/// @notice Reads the protocol adapter proxies each environment records, and the legacy protocol adapters, from the
-/// `deployments.json` file of the pa-evm bindings release that `foundry.toml` depends on.
+/// @notice Reads the protocol adapter proxies each environment records from the `deployments.json` file of the pa-evm
+/// bindings release that `foundry.toml` depends on.
 /// @custom:security-contact security@anoma.foundation
 library ProtocolAdapterDeployments {
     /// @notice The directory of the bindings package that holds the records, relative to the project root.
@@ -23,14 +23,6 @@ library ProtocolAdapterDeployments {
         proxy = DeploymentsJson.addressOf({
             json: _records(), key: DeploymentsJson.environment(isProduction), chainId: chainId, field: "proxy.address"
         });
-    }
-
-    /// @notice Returns the legacy protocol adapter of a chain.
-    /// @param chainId The chain ID to look for.
-    /// @return protocolAdapter The legacy protocol adapter, or the zero address if the chain ran none.
-    function legacyProtocolAdapter(uint256 chainId) internal view returns (address protocolAdapter) {
-        protocolAdapter =
-            DeploymentsJson.addressOf({json: _records(), key: "legacy", chainId: chainId, field: "protocolAdapter"});
     }
 
     /// @notice Returns the content of the records file.

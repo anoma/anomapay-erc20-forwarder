@@ -1,4 +1,4 @@
-# Show commands before running (helps debug failures)
+# Stop a recipe on a failed command, an unset variable or a failed pipe
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
 # Recipes read `ALCHEMY_API_KEY` (fork tests, deploys) from the environment;
@@ -43,15 +43,15 @@ contracts-lint:
     cd contracts && bunx --bun solhint --config .solhint.other.json 'script/**/*.sol'
 
 # Checks that the storage layout of contracts in `src` is empty.
-# `skip` is a space-separated list of contract names to ignore (non-upgradeable bases).
-contracts-storage-check *skip:
+# `skip` is a space-separated list of contract names to ignore (contract-free files).
+contracts-storage-check *skip='':
     #!/usr/bin/env bash
     set -euo pipefail
     cd contracts
-    for sol in src/*.sol; do
+    for sol in $(find src -name '*.sol' | sort); do
         name="$(basename "$sol" .sol)"
         case " {{ skip }} " in *" $name "*) continue ;; esac
-        if [ "$(forge inspect "$name" storageLayout --json | jq '[.storage[] | select(.type | startswith("erc7201(") | not)] == []')" != true ]; then
+        if [ "$(forge inspect "$sol:$name" storageLayout --json | jq '[.storage[] | select(.type | startswith("erc7201(") | not)] == []')" != true ]; then
             printf '{{RED}}%s has storage outside ERC-7201 namespaces; upgrade-safe contracts must use ERC-7201 namespaced storage.{{NORMAL}}\n' "$sol"
             exit 1
         fi
@@ -106,7 +106,7 @@ contracts-simulate-impl chain *args:
         --sig "run()" \
         --rpc-url {{chain}} {{ args }}
 
-# Deploy the implementation shared by the staging and production environments (idempotent)
+# Deploy the implementation shared by the staging and production environments
 contracts-deploy-impl deployer chain *args:
     @echo "Cleaning contracts to ensure reproducible build..."
     @just contracts-clean
@@ -162,43 +162,6 @@ contracts-propose-production-upgrade deployer proposer chain *args:
     cd contracts && forge script script/production/ProposeERC20ForwarderUpgrade.s.sol:ProposeERC20ForwarderUpgrade \
         --sig "run(address)" {{proposer}} \
         --broadcast --rpc-url {{chain}} --account {{deployer}} {{ args }}
-
-# Simulate the migration contract deployment and caller assignment proposal as the deployment wallet (dry-run): simulates the Safe executing it
-contracts-simulate-migration chain *args:
-    @echo "IS_PRODUCTION: $IS_PRODUCTION"
-    @echo "Cleaning contracts to ensure reproducible build..."
-    @just contracts-clean
-    cd contracts && forge script script/migration/DeployLegacyERC20ForwarderMigration.s.sol:DeployLegacyERC20ForwarderMigration \
-        --sig "run(bool)" $IS_PRODUCTION \
-        --rpc-url {{chain}} {{ args }}
-
-# Deploy the migration contract and propose it as the permanent emergency caller of the legacy ERC20 forwarder (deployer = the deployment wallet, which signs the proposal); it cannot be undone
-contracts-deploy-migration deployer chain *args:
-    @echo "Cleaning contracts to ensure reproducible build..."
-    @just contracts-clean
-    cd contracts && forge script script/migration/DeployLegacyERC20ForwarderMigration.s.sol:DeployLegacyERC20ForwarderMigration \
-        --sig "run(bool)" $IS_PRODUCTION \
-        --broadcast --rpc-url {{chain}} --account {{deployer}} {{ args }}
-
-# Simulate the token move (dry-run): moves the tokens locally as the deployment wallet (tokens = '[0x…,0x…]')
-contracts-simulate-migration-move tokens chain *args:
-    @echo "IS_PRODUCTION: $IS_PRODUCTION"
-    cd contracts && forge script script/migration/MigrateERC20ForwarderAssets.s.sol:MigrateERC20ForwarderAssets \
-        --sig "executeMigration(bool,address[])" $IS_PRODUCTION {{tokens}} \
-        --rpc-url {{chain}} {{ args }}
-
-# Move the tokens of the legacy ERC20 forwarder to the recorded ERC20 forwarder as the deployment wallet, through the migration contract that the legacy ERC20 forwarder holds as its emergency caller
-contracts-execute-migration deployer tokens chain *args:
-    cd contracts && forge script script/migration/MigrateERC20ForwarderAssets.s.sol:MigrateERC20ForwarderAssets \
-        --sig "executeMigration(bool,address[])" $IS_PRODUCTION {{tokens}} \
-        --broadcast --rpc-url {{chain}} --account {{deployer}} {{ args }}
-
-# Check the moved tokens of one chain against the chain, reading the emergency caller and the token balances of the legacy ERC20 forwarder
-contracts-check-migration tokens chain *args:
-    @echo "IS_PRODUCTION: $IS_PRODUCTION"
-    cd contracts && forge script script/migration/MigrateERC20ForwarderAssets.s.sol:MigrateERC20ForwarderAssets \
-        --sig "verify(bool,address[])" $IS_PRODUCTION {{tokens}} \
-        --rpc-url {{chain}} {{ args }}
 
 # Verify a contract on sourcify (e.g. contract=src/ERC20Forwarder.sol:ERC20Forwarder)
 contracts-verify-sourcify address contract chain *args:

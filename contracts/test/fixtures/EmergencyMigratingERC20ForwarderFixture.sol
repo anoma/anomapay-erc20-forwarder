@@ -21,7 +21,6 @@ abstract contract EmergencyMigratingERC20ForwarderFixture is Test {
     bytes32 internal constant _ROOT = bytes32(uint256(5));
     bytes32 internal constant _NULLIFIER = bytes32(uint256(6));
 
-    address internal immutable _PROTOCOL_ADAPTER_OWNER = makeAddr("protocol adapter owner");
     address internal immutable _FORWARDER_OWNER = makeAddr("forwarder owner");
     address internal immutable _LEGACY_FORWARDER = makeAddr("legacy ERC20 forwarder");
 
@@ -33,7 +32,7 @@ abstract contract EmergencyMigratingERC20ForwarderFixture is Test {
     function setUp() public virtual {
         _erc20 = new ERC20Example();
 
-        _protocolAdapter = new ProtocolAdapterMock(_PROTOCOL_ADAPTER_OWNER);
+        _protocolAdapter = new ProtocolAdapterMock();
         _protocolAdapter.mockAddCommitmentTreeRoot(_ROOT);
 
         _forwarder = EmergencyMigratingERC20Forwarder(

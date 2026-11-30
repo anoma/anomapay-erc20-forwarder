@@ -98,7 +98,7 @@ These apply to all three cases and are done once per session.
   export IS_PRODUCTION=false
   ```
 
-  The proxy recipes and the migration recipes read it. The upgrade recipes read the proxy of their environment from the record.
+  The proxy recipes read it. The upgrade recipes read the proxy of their environment from the record.
 
 ## Releasing a new ERC20 Forwarder Version
 

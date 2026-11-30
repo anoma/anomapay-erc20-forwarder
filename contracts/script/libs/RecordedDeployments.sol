@@ -5,8 +5,7 @@ import {DeploymentsJson} from "./DeploymentsJson.sol";
 
 /// @title RecordedDeployments
 /// @author Anoma Foundation, 2026
-/// @notice Reads the ERC20 forwarder proxies each environment records, and the legacy ERC20 forwarders the chains ran
-/// before them, from `crates/bindings/deployments.json`.
+/// @notice Reads the ERC20 forwarder proxies each environment records from `crates/bindings/deployments.json`.
 /// @dev The file is the only record. The bindings crate embeds it and checks it against the chains.
 /// @custom:security-contact security@anoma.foundation
 library RecordedDeployments {
@@ -41,13 +40,6 @@ library RecordedDeployments {
         proxy = DeploymentsJson.addressOf({
             json: _records(), key: DeploymentsJson.environment(isProduction), chainId: chainId, field: "proxy.address"
         });
-    }
-
-    /// @notice Returns the legacy ERC20 forwarder of a chain.
-    /// @param chainId The chain ID to look for.
-    /// @return forwarder The legacy ERC20 forwarder, or the zero address if the chain ran none.
-    function legacyForwarder(uint256 chainId) internal view returns (address forwarder) {
-        forwarder = DeploymentsJson.addressOf({json: _records(), key: "legacy", chainId: chainId, field: "forwarder"});
     }
 
     /// @notice Returns the deployments an environment records.
