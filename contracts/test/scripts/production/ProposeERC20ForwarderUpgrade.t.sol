@@ -31,7 +31,7 @@ contract ProposeERC20ForwarderUpgradeTest is SafeFixture {
         DeployERC20ForwarderProxyMock deployScript = new DeployERC20ForwarderProxyMock(_PROTOCOL_ADAPTER);
 
         _owner = makeAddr("safe owner");
-        _deploySafeAt(_owner, Parameters.FWD_MULTISIG);
+        _deploySafeAt({target: Parameters.FWD_MULTISIG, owner: _owner});
 
         (_productionProxy, _implementation,,) = deployScript.run({isProduction: true});
         (_stagingProxy,,,) = deployScript.run({isProduction: false});
