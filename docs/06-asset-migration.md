@@ -60,7 +60,6 @@ In both environments, the FWD Safe sets the emergency caller and the deployment 
 
 | Name                                 | Value                                                                             | Use                                                                                       |
 | ------------------------------------ | --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `Parameters.MIGRATION_SALT`          | `"ERC20ForwarderMigration"`                                                       | CREATE2 salt of the migration contracts                                                   |
 | Legacy ERC20 forwarders              | The `legacy` entries of [`deployments.json`](../crates/bindings/deployments.json) | The forwarder of each chain whose tokens move, with its logic ref                         |
 | Legacy logic ref                     | `bc12323668c37c3d381ca798f11116f35fb1639d12239b29da7810df3985e7ad`                | The logic ref that the legacy ERC20 forwarders accept. Each migrated chain deprecates it. |
 | `soft_migrate_from_legacy_forwarder` | `true` or `false` for each token in `tokens.json` of the kind trees repository    | Selects the tokens that get legacy-forwarder entries                                      |

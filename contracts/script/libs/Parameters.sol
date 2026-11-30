@@ -19,10 +19,6 @@ library Parameters {
     /// @notice The CREATE2 salt for the implementation deployment, shared by the staging and production environments.
     bytes32 internal constant IMPLEMENTATION_SALT = "ERC20ForwarderImpl";
 
-    /// @notice The CREATE2 salt for the migration contract deployment. The contract commits to both forwarders, so
-    /// every chain and environment gets its own address.
-    bytes32 internal constant MIGRATION_SALT = "ERC20ForwarderMigration";
-
     /// @notice The logic ref of the token transfer circuit, which the proxies are initialized with.
     bytes32 internal constant LOGIC_REF = 0xbcab4a348e091a47923a602d09d79077ff8a31f227355c9acdf628b6900db9f3;
 

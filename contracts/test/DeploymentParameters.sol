@@ -27,12 +27,6 @@ contract DeploymentParameters {
         salt = Parameters.IMPLEMENTATION_SALT;
     }
 
-    /// @notice Returns the CREATE2 salt for the migration contract deployment.
-    /// @return salt The migration contract salt.
-    function MIGRATION_SALT() external pure returns (bytes32 salt) {
-        salt = Parameters.MIGRATION_SALT;
-    }
-
     /// @notice Returns the logic ref the proxies are initialized with.
     /// @return logicRef The logic ref of the token transfer circuit.
     function LOGIC_REF() external pure returns (bytes32 logicRef) {
