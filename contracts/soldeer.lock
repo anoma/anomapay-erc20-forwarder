@@ -23,23 +23,23 @@ integrity = "8525fe0aead22242f99a432e578ff46cc8a9d17d4fcc6e74886acfab4490612e"
 
 [[dependencies]]
 name = "anoma-pa-evm"
-version = "2.0.0"
-url = "https://soldeer-revisions.s3.amazonaws.com/anoma-pa-evm/2_0_0_19-11-2026_18:00:40_contracts.zip"
-checksum = "07425ea5635c56c773315f07a79fd1d1473c3d93444974189c1fff7df1f1e749"
-integrity = "e7eac566a662264f4c3cf25c49f18ea2a451fdb7656a7a92a145ddd2049f7670"
+version = "2.0.2"
+url = "https://soldeer-revisions.s3.amazonaws.com/anoma-pa-evm/2_0_2_16-12-2026_12:56:25_contracts.zip"
+checksum = "dd58848ca4a2da9b71a30e9d1eaf9d11e2cba8fbc84aa2af0c1868ad46842184"
+integrity = "624b6b69df43be14d48f38d23c68c291a1ddb4f6ea8265fadd61cb3ce03ba46b"
 
 [[dependencies]]
 name = "anoma-pa-evm-bindings"
-version = "3.0.0"
+version = "3.0.2"
 git = "https://github.com/anoma/pa-evm.git"
-rev = "d65dbf5b1f04ba379550b181eb2515ec3db0bf3f"
+rev = "701a468e592e5673c48bfe45e0d18c41e2af5d39"
 
 [[dependencies]]
 name = "anoma-risc0-deployments"
-version = "2.0.1"
-url = "https://soldeer-revisions.s3.amazonaws.com/anoma-risc0-deployments/2_0_1_18-11-2026_19:09:17_contracts.zip"
-checksum = "c9c4883509a6e85ab69411aeca0245473a056bace995da66318fdfad1688fddc"
-integrity = "dfc120e9e300020f26961aa203aaf2d4cd3fd95fa0f48c768ca8c01b4989f8fc"
+version = "3.0.0"
+url = "https://soldeer-revisions.s3.amazonaws.com/anoma-risc0-deployments/3_0_0_16-12-2026_09:08:34_contracts.zip"
+checksum = "941d6c5442f65d05e850aeabbad47333a06020a45610f009f34794c37fe43f28"
+integrity = "f560a3f00b781222fce43eaa2615a629ac66b12d038f4df698cf52042e22fca6"
 
 [[dependencies]]
 name = "forge-std"
